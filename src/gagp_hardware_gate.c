@@ -58,7 +58,9 @@ void gagp_hardware_execution_gate(
         while (1) {
             #if defined(__x86_64__) || defined(__i386__)
             __asm__ __volatile__("cli; hlt;");
-            #elif defined(__arm__) || defined(__aarch64__)
+            #elif defined(__aarch64__)
+            __asm__ __volatile__("msr daifset, #2\n\twfi" ::: "memory");
+            #elif defined(__arm__)
             __asm__ __volatile__("cpsid i; wfi;");
             #else
             /* Generic halt fallback */
